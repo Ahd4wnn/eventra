@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+python-multipart
+openai
+pillow
+python-jose[cryptography]
+passlib[bcrypt]
+aiofiles

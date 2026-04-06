@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #F5F4F0;
+  --surface: #FFFFFF;
+  --surface-2: #EFEFED;
+  --surface-3: #E4E3DF;
+  --border: #1A1A1A;
+  --text-primary: #0A0A0A;
+  --text-secondary: #5C5C5C;
+  --text-muted: #9A9A9A;
+  --accent: #0057FF;
+  --accent-light: #E0EAFF;
+  --accent-dark: #0040CC;
+  --danger: #FF3B30;
+  --danger-light: #FFE5E3;
+  --success: #34C759;
+  --success-light: #E3F9E8;
+  --warning: #FF9500;
+  --warning-light: #FFF3E0;
+  --radius: 4px;
+  --border-width: 2px;
+  --font-display: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --shadow: 4px 4px 0px #1A1A1A;
+  --shadow-lg: 6px 6px 0px #1A1A1A;
+  --shadow-accent: 4px 4px 0px var(--accent);
+  --sidebar-width: 240px;
+  --navbar-height: 64px;
+  --transition: all 0.15s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translate(-1px, -1px);
+}
+
+.btn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent-dark);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border-color: #cc2f26;
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  box-shadow: none;
+  transform: none;
+}
+
+.card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+
+.badge-success { background: var(--success-light); color: #1a7a33; border-color: var(--success); }
+.badge-danger { background: var(--danger-light); color: #cc2f26; border-color: var(--danger); }
+.badge-accent { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent); }
+.badge-muted { background: var(--surface-2); color: var(--text-secondary); }
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: var(--transition);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.divider {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.25s ease forwards;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  margin: 4px 12px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 14px;
+  transition: var(--transition);
+  color: inherit;
+  border: 2px solid transparent;
+}
+.nav-link:hover:not(.active) {
+  background: var(--surface-2);
+}
+.nav-link.active {
+  background: var(--accent);
+  color: white;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+}
